@@ -14,6 +14,8 @@ const Home = () => {
   audioRef.current.volume = 0.2;
   audioRef.current.loop = true;
   const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+  const currentYear = new Date().getFullYear();
+  const [displayYear, setDisplayYear] = useState(2017);
 
   useEffect(() => {
     if (isPlayingMusic) {
@@ -24,6 +26,14 @@ const Home = () => {
       audioRef.current.pause();
     };
   }, [isPlayingMusic]);
+
+  useEffect(() => {
+    if (displayYear >= currentYear) return;
+    const id = setTimeout(() => {
+      setDisplayYear((y) => Math.min(y + 1, currentYear));
+    }, 900);
+    return () => clearTimeout(id);
+  }, [displayYear, currentYear]);
 
   const [isRotating, setIsRotating] = useState(false);
   const [currentStage, setCurrentStage] = useState(1);
@@ -58,42 +68,43 @@ const Home = () => {
   const [planeScale, planePosition] = adjustPlaneForScreenSize();
   return (
     <section className="page">
-      <div className="gridline absolute inset-0" aria-hidden />
       <div className="wrap space-y-8 relative z-10">
         <div className="flex flex-wrap items-center gap-3">
           <span className="accent-pill">V-004</span>
-          <span className="accent-pill">Following Wildfire</span>
+          <span className="accent-pill">Following</span>
           <span className="text-sm text-gray-400">
-            Available for freelance — Montréal / Remote
+            Available for freelance — Toronto / Remote
           </span>
         </div>
 
         <div className="hero-grid">
           <div className="surface dashed p-6 lg:p-8 rounded-2xl">
-            <p className="eyebrow mb-3">Creative Developer / R3F Experiments</p>
-            <h1 className="hero-title">Following Wildfire</h1>
+            <p className="eyebrow mb-3">
+              Creative Developer / Full Stack MERN Dev
+            </p>
+            <h1 className="hero-title">
+              Turning Coffee Into Scalable Apps Since 2017
+            </h1>
             <p className="hero-subtitle">
-              A realtime, reactive playground that fuses 3D motion, soft neon
-              accents, and tactile UI to showcase the studio portfolio. Built
-              with React, Vite, and Three.js.
+              I’m a full-stack developer with 7+ years of experience building
+              things that actually work (and keep working after launch). I
+              specialize in the MERN stack—MongoDB, Express, React, and
+              Node.js—and enjoy turning messy ideas into clean, scalable,
+              user-friendly applications. I care about performance, thoughtful
+              architecture, and writing code that future-me (and teammates)
+              won’t hate. Easy to work with, calm under pressure, and always
+              curious—if there’s a problem to solve, I’m probably already
+              thinking about a better way to build it.
             </p>
 
             <div className="meta-grid">
-              <div className="meta-item">
-                <span>Client</span>
-                <span>Dentsu Creative</span>
-              </div>
-              <div className="meta-item">
-                <span>Agency</span>
-                <span>Reflektor Digital</span>
-              </div>
               <div className="meta-item">
                 <span>Role</span>
                 <span>Creative Dev</span>
               </div>
               <div className="meta-item">
                 <span>Year</span>
-                <span>2024</span>
+                <span>{displayYear}</span>
               </div>
             </div>
 
@@ -111,7 +122,9 @@ const Home = () => {
                 {isPlayingMusic ? "Sound on" : "Sound off"}
               </button>
               <div className="text-sm text-gray-400">
-                {isRotating ? "Drag to explore the scene" : "Tap and drag to rotate"}
+                {isRotating
+                  ? "Drag to explore the scene"
+                  : "Tap and drag to rotate"}
               </div>
             </div>
 

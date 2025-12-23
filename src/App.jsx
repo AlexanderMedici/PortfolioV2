@@ -2,10 +2,12 @@ import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
 import { About, Contact, Home, Projects } from "./pages";
 import Navbar from "./components/Navbar";
+import ConstellationBG from "./components/ConstellationBG";
 
 const App = () => {
   return (
-    <main className="bg-transparent">
+    <main className="bg-transparent relative min-h-screen overflow-hidden">
+      <ConstellationBG />
       <Router>
         <Navbar />
         <Routes>

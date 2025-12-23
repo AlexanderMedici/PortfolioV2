@@ -188,7 +188,8 @@ a {
 
 .hero-media {
   position: relative;
-  min-height: 420px;
+  height: clamp(360px, 65vh, 680px);
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid var(--border-strong);
