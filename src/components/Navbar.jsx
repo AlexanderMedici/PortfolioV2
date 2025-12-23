@@ -3,17 +3,26 @@ import { NavLink } from "react-router-dom";
 const Navbar = () => {
   return (
     <header className="header">
-      <NavLink
-        to="/"
-        className="w-10 h-10 rounded-lg bg-white items-center justify-center flex font-bold shadow-md"
-      >
-        <h1 className="blue-gradient_text">AM</h1>
+      <NavLink to="/" className="brand-mark">
+        <span className="accent-dot" aria-hidden />
+        <span>Portfolio</span>
+        <span className="text-xs text-gray-400 uppercase tracking-[0.14em]">
+          V-004
+        </span>
       </NavLink>
-      <nav className="flex text-lg gap-7 font-medium">
+      <nav className="nav-links">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          Work
+        </NavLink>
         <NavLink
           to="/about"
           className={({ isActive }) =>
-            isActive ? "text-blue-600" : "text-black"
+            isActive ? "nav-link active" : "nav-link"
           }
         >
           About
@@ -21,10 +30,18 @@ const Navbar = () => {
         <NavLink
           to="/projects"
           className={({ isActive }) =>
-            isActive ? "text-blue-600" : "text-black"
+            isActive ? "nav-link active" : "nav-link"
           }
         >
           Projects
+        </NavLink>
+        <NavLink
+          to="/contact"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          Contact
         </NavLink>
       </nav>
     </header>

@@ -21,7 +21,7 @@ const About = () => {
         👋
       </h1>
 
-      <div className="mt-5 flex flex-col gap-3 text-slate-500">
+      <div className="mt-5 flex flex-col gap-3 text-black">
         <p>
           Software Engineer based in Canada, specializing in Full Stack MERN
           development
@@ -49,7 +49,7 @@ const About = () => {
 
       <div className="py-16">
         <h3 className="subhead-text">Work Experience.</h3>
-        <div className="mt-5 flex flex-col gap-3 text-slate-500">
+        <div className="mt-5 flex flex-col gap-3 text-black">
           <p>
             I've worked with all sorts of companies, leveling up my skills and
             teaming up with smart people. Here's the rundown:
